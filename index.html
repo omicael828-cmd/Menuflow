@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bistrô Aurora | Cardápio</title>
+  <style>
+    :root {
+      --cream: #f7f3e9;
+      --paper: #fffdf7;
+      --green: #354b38;
+      --olive: #71805b;
+      --brown: #755b43;
+      --gold: #bd9660;
+      --text: #302f27;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family: Georgia, serif;
+    }
+
+    header {
+      background: var(--green);
+      color: var(--cream);
+      text-align: center;
+      padding: 35px 20px 30px;
+    }
+
+    .eyebrow {
+      color: #d9c49c;
+      font: 11px Arial, sans-serif;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    header h1 {
+      font-size: 38px;
+      font-weight: normal;
+      margin: 12px 0 5px;
+    }
+
+    header p {
+      color: #e0dfd1;
+      font-size: 14px;
+      margin: 8px 0;
+    }
+
+    .info {
+      margin-top: 20px;
+      font: 12px Arial, sans-serif;
+      color: #d8d6c8;
+    }
+
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 28px 18px 120px;
+    }
+
+    .intro { margin-bottom: 25px; }
+
+    .intro h2 {
+      font-size: 25px;
+      font-weight: normal;
+      margin-bottom: 7px;
+    }
+
+    .intro p {
+      color: #777064;
+      font: 13px Arial, sans-serif;
+    }
+
+    .categories {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 5px 0 18px;
+    }
+
+    .category {
+      border: 1px solid #d8d0bd;
+      background: transparent;
+      color: var(--green);
+      padding: 10px 17px;
+      border-radius: 30px;
+      white-space: nowrap;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .category.active {
+      background: var(--green);
+      color: white;
+      border-color: var(--green);
+    }
+
+    .section-title {
+      font-size: 21px;
+      font-weight: normal;
+      margin: 15px 0;
+      color: var(--green);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .product {
+      background: var(--paper);
+      border: 1px solid #e9e2d4;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .product img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      display: block;
+      background: #e5ddcc;
+    }
+
+    .product-content { padding: 13px; }
+
+    .product h3 {
+      margin: 0 0 7px;
+      font-size: 17px;
+      font-weight: normal;
+    }
+
+    .product p {
+      color: #81796c;
+      font: 12px/1.5 Arial, sans-serif;
+      min-height: 36px;
+      margin: 0 0 12px;
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .price {
+      color: var(--green);
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .add {
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 7px;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 15px;
+      left: 15px;
+      right: 15px;
+      max-width: 500px;
+      margin: auto;
+      background: var(--green);
+      color: white;
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 5px 25px #0003;
+      cursor: pointer;
+      font: 14px Arial, sans-serif;
+    }
+
+    .cart-bar strong { font-size: 15px; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0008;
+      z-index: 5;
+      align-items: end;
+      justify-content: center;
+    }
+
+    .modal.open { display: flex; }
+
+    .cart-panel {
+      background: var(--paper);
+      width: 100%;
+      max-width: 550px;
+      max-height: 80vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 24px;
+    }
+
+    .cart-panel h2 {
+      font-weight: normal;
+      color: var(--green);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #e9e2d4;
+      font: 14px Arial, sans-serif;
+    }
+
+    .close {
+      float: right;
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      margin: 22px 0;
+      font-weight: bold;
+    }
+
+    .empty {
+      color: #81796c;
+      font: 14px Arial, sans-serif;
+    }
+
+    @media(max-width: 400px) {
+      .products { grid-template-columns: 1fr; }
+      .product img { height: 180px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="eyebrow">Culinária artesanal</div>
+    <h1>Bistrô Aurora</h1>
+    <p>Sabores que acolhem. Momentos que ficam.</p>
+    <div class="info">Aberto hoje · 11h às 22h</div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h2>Nosso cardápio</h2>
+      <p>Preparado com carinho, servido com afeto.</p>
+    </div>
+
+    <div class="categories" id="categories"></div>
+    <h2 class="section-title" id="sectionTitle">Todos os pratos</h2>
+    <div class="products" id="products"></div>
+  </main>
+
+  <div class="cart-bar" onclick="openCart()">
+    <span>🛒 Meu pedido (<span id="count">0</span>)</span>
+    <strong id="cartTotal">R$ 0,00</strong>
+  </div>
+
+  <div class="modal" id="modal" onclick="closeOutside(event)">
+    <div class="cart-panel">
+      <button class="close" onclick="closeCart()">×</button>
+      <h2>Seu pedido</h2>
+      <div id="cartItems"></div>
+      <div class="total">
+        <span>Total</span>
+        <span id="modalTotal">R$ 0,00</span>
+      </div>
+      <p class="empty">Esta é uma demonstração. Os pedidos ainda não são enviados ao restaurante.</p>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        name: "Risoto de Cogumelos",
+        category: "Pratos principais",
+        description: "Arroz arbóreo, cogumelos frescos e parmesão.",
+        price: 42,
+        image: "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=600"
+      },
+      {
+        name: "Filé ao Molho Madeira",
+        category: "Pratos principais",
+        description: "Filé grelhado, molho madeira e purê artesanal.",
+        price: 49,
+        image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600"
+      },
+      {
+        name: "Bruschetta Italiana",
+        category: "Entradas",
+        description: "Pão rústico, tomate fresco e manjericão.",
+        price: 24,
+        image: "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=600"
+      },
+      {
+        name: "Sopa Cremosa",
+        category: "Entradas",
+        description: "Creme de legumes com ervas e torradas.",
+        price: 22,
+        image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600"
+      },
+      {
+        name: "Cheesecake de Frutas",
+        category: "Sobremesas",
+        description: "Cheesecake artesanal com calda de frutas.",
+        price: 19,
+        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600"
+      },
+      {
+        name: "Brownie com Chocolate",
+        category: "Sobremesas",
+        description: "Brownie macio com chocolate intenso.",
+        price: 18,
+        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600"
+      },
+      {
+        name: "Suco de Laranja",
+        category: "Bebidas",
+        description: "Suco natural preparado na hora.",
+        price: 10,
+        image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?w=600"
+      },
+      {
+        name: "Limonada Artesanal",
+        category: "Bebidas",
+        description: "Limão fresco, água gelada e hortelã.",
+        price: 12,
+        image: "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?w=600"
+      }
+    ];
+
+    let selected = "Todos";
+    let cart = [];
+
+    const money = value =>
+      value.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
+    function renderCategories() {
+      const categories = ["Todos", ...new Set(products.map(p => p.category))];
+
+      document.getElementById("categories").innerHTML =
+        categories.map(category => `
+          <button class="category ${selected === category ? "active" : ""}"
+            onclick="filterProducts('${category}')">${category}</button>
+        `).join("");
+    }
+
+    function renderProducts() {
+      const filtered = selected === "Todos"
+        ? products
+        : products.filter(p => p.category === selected);
+
+      document.getElementById("sectionTitle").textContent =
+        selected === "Todos" ? "Todos os pratos" : selected;
+
+      document.getElementById("products").innerHTML =
+        filtered.map((p, i) => `
+          <article class="product">
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
+            <div class="product-content">
+              <h3>${p.name}</h3>
+              <p>${p.description}</p>
+              <div class="product-bottom">
+                <span class="price">${money(p.price)}</span>
+                <button class="add" onclick="addToCart('${p.name}')">+ Adicionar</button>
+              </div>
+            </div>
+          </article>
+        `).join("");
+    }
+
+    function filterProducts(category) {
+      selected = category;
+      renderCategories();
+      renderProducts();
+    }
+
+    function addToCart(name) {
+      const item = cart.find(p => p.name === name);
+      if (item) item.quantity++;
+      else cart.push({ name, quantity: 1 });
+
+      updateCart();
+    }
+
+    function updateCart() {
+      const count = cart.reduce((sum, p) => sum + p.quantity, 0);
+      const total = cart.reduce((sum, p) => {
+        const product = products.find(x => x.name === p.name);
+        return sum + product.price * p.quantity;
+      }, 0);
+
+      document.getElementById("count").textContent = count;
+      document.getElementById("cartTotal").textContent = money(total);
+      document.getElementById("modalTotal").textContent = money(total);
+
+      document.getElementById("cartItems").innerHTML = cart.length
+        ? cart.map(p => {
+            const product = products.find(x => x.name === p.name);
+            return `<div class="cart-item">
+              <span>${p.quantity}x ${p.name}</span>
+              <span>${money(product.price * p.quantity)}</span>
+            </div>`;
+          }).join("")
+        : '<p class="empty">Seu carrinho está vazio.</p>';
+    }
+
+    function openCart() {
+      updateCart();
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    function closeOutside(event) {
+      if (event.target.id === "modal") closeCart();
+    }
+
+    renderCategories();
+    renderProducts();
+    updateCart();
+  </script>
+</body>
+</html>
